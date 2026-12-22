@@ -1,0 +1,167 @@
+/* VOICE occasion: a hushed, painterly night that turns loud when touched
+   IDEA a living oil painting of a swirling night sky; the visitor's hand is the brush
+   PICTURE full-bleed WebGL canvas: teal brush strokes in vortices, gold filaments, crescent moon; cursor stirs a new vortex; no moon
+   COLOUR abyss #04191c ground, stroke teal #2f7f7b, mist #bfe3dc, glass (translucent white, blur, bright edge) accent
+   TYPE Oswald (straight, condensed) display + Zen Kaku Gothic New (angular gothic) text; no italics, no curves in letters
+   LAYOUT laptop: giant name bottom-left over the painting, info column bottom-right; phone: name, painting, info stacked */
+:root{color-scheme:dark;--bg:#04191c;--bg2:#062327;--ink:#e8f3f0;--mute:#9fc2bc;--teal:#2f7f7b;--mist:#bfe3dc;--gold:#eef8fa;--line:rgba(191,227,220,.16)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+::selection{background:var(--gold);color:#04191c}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;background:radial-gradient(60% 50% at 45% 45%,#1d5b5c,#062327 60%,#04191c)}
+.vig{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(2,14,16,.7))}
+main,header,footer{position:relative;z-index:2}
+.band{padding-block:clamp(56px,8vw,120px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.disp{font-family:Oswald,"Zen Kaku Gothic New",sans-serif;font-weight:500;letter-spacing:-.01em;line-height:.9;text-transform:uppercase}
+h2{font-family:Oswald,"Zen Kaku Gothic New",sans-serif;font-weight:600;font-size:clamp(38px,5vw,60px);line-height:1.05;letter-spacing:-.02em;margin:0 0 .6em;text-wrap:balance}
+p{margin:0 0 1em;max-width:36em}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:clamp(12px,3vw,36px);padding:16px max(5vw,16px);background:linear-gradient(rgba(4,25,28,.75),rgba(4,25,28,0));flex-wrap:wrap}
+.logo{font-family:Oswald,"Zen Kaku Gothic New",sans-serif;font-weight:500;font-size:22px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;display:flex;align-items:center;gap:10px}
+.links{display:flex;gap:clamp(10px,2.4vw,28px);margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;font-size:15px;padding:10px 2px;color:var(--mist);transition:color .2s}
+.links a:hover,.links a:focus-visible{color:var(--gold)}
+.clock{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+/* hero */
+.hero{min-height:100svh;display:grid;align-content:end;padding-top:120px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:24px 40px;align-items:end;width:100%}
+.hero .side{grid-column:2;grid-row:1}
+.hero .ttl{grid-column:1/-1;grid-row:2}
+.name{font-size:clamp(96px,19vw,290px);margin:0;display:flex;text-shadow:0 2px 40px rgba(4,25,28,.6)}
+.name span{display:inline-block;animation:fall 1.5s cubic-bezier(.22,1,.36,1) both;transition:transform .5s cubic-bezier(.2,.8,.2,1),color .4s}
+.name span:hover{transform:translateY(-.08em) rotate(-4deg);color:var(--gold)}
+@keyframes fall{0%{transform:translateY(-.9em);opacity:0;filter:blur(12px)}60%{opacity:1;filter:blur(0)}100%{transform:none;opacity:1;filter:blur(0)}}
+.role{font-size:clamp(17px,1.6vw,20px);color:var(--mist);margin:18px 0 0}
+.side{padding-bottom:18px}
+.side p{font-size:16px}
+.status{display:inline-flex;align-items:center;gap:10px;font-size:14px;padding:8px 14px;border:1px solid var(--line);border-radius:0;background:rgba(4,25,28,.55);margin-bottom:18px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:0;font:600 15px "Zen Kaku Gothic New",sans-serif;text-decoration:none;border:1px solid var(--mist);background:transparent;color:var(--ink);cursor:pointer;transition:background .3s,color .3s,transform .25s cubic-bezier(.2,.8,.2,1)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#04191c}
+.btn:hover{background:var(--mist);color:#04191c}
+.btn.gold:hover{background:linear-gradient(135deg,rgba(255,255,255,.42),rgba(255,255,255,.12))}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.hint{margin-top:26px;font-size:13px;color:var(--mute);display:flex;gap:8px;align-items:center}
+/* ticker */
+.ticker{overflow:hidden;border-block:1px solid var(--line);background:rgba(4,25,28,.82);padding:18px 0}
+.ticker div{display:flex;gap:48px;width:max-content;animation:tick 38s linear infinite;font-family:Oswald,"Zen Kaku Gothic New",sans-serif;font-weight:500;font-size:clamp(26px,3.4vw,40px);white-space:nowrap}
+.ticker b{color:var(--gold);font-weight:700}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* works */
+.solid{background:linear-gradient(rgba(4,25,28,.9),rgba(4,25,28,.94))}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.head h2{margin:0}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:0;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px;cursor:pointer;transition:border-color .2s,color .2s}
+.arrows button:hover{border-color:var(--gold);color:var(--gold)}
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;scrollbar-width:thin;scrollbar-color:var(--teal) transparent}
+.card{flex:0 0 min(78vw,420px);scroll-snap-align:start;text-decoration:none;display:block}
+.art{position:relative;aspect-ratio:4/5;border-radius:0;overflow:hidden;background:#062327;border:1px solid var(--line)}
+.art canvas{position:absolute;inset:0;width:100%;height:100%;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.card:hover .art canvas{transform:scale(1.07) rotate(1deg)}
+.art em{position:absolute;left:16px;top:14px;font:700 13px Oswald,"Zen Kaku Gothic New",sans-serif;font-style:normal;color:var(--mist);background:rgba(4,25,28,.7);padding:4px 10px;border-radius:0}
+.meta{display:flex;justify-content:space-between;gap:12px;margin-top:14px;align-items:baseline}
+.meta h3{font:600 27px Oswald,"Zen Kaku Gothic New",sans-serif;margin:0;letter-spacing:-.01em}
+.meta span{font-size:13px;color:var(--mute);white-space:nowrap}
+.card p{font-size:15px;color:var(--mist);margin:4px 0 8px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags small{font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:0;padding:2px 10px}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.big{font-size:clamp(24px,2.82vw,36px);line-height:1.4;text-wrap:pretty;word-break:auto-phrase;margin-bottom:1.1em;font-weight:500;max-width:none}
+.facts{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin-top:36px;border-bottom:1px solid var(--line)}
+.facts div{border-top:1px solid var(--line);padding:14px 0;display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.facts b{display:block;font:600 clamp(44px,5vw,68px)/1 Oswald,"Zen Kaku Gothic New",sans-serif;color:var(--gold)}
+.facts div>span{font-size:13px;color:var(--mute)}
+/* services */
+.svc{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.svc li{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) auto;gap:24px;align-items:center;padding:clamp(22px,2.6vw,36px) 0;border-bottom:1px solid var(--line);position:relative;transition:padding .4s cubic-bezier(.2,.8,.2,1)}
+.svc li::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(47,127,123,.35),transparent);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.8,.2,1);z-index:-1}
+.svc li:hover{padding-left:18px}
+.svc li:hover::before{transform:scaleX(1)}
+.svc h3{font:600 clamp(28px,4.6vw,64px)/1.05 Oswald,"Zen Kaku Gothic New",sans-serif;margin:0;letter-spacing:-.02em}
+.svc p{margin:0;color:var(--mute);font-size:14px;line-height:1.75;max-width:26em}
+.svc li>span{font-size:13px;color:var(--mute);white-space:nowrap}
+/* contact */
+.contact{text-align:left;display:grid;gap:28px}
+.cta{font-size:clamp(56px,11vw,168px);margin:0;line-height:.9}
+.cta a{text-decoration:none;background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 6px no-repeat;transition:background-size .6s cubic-bezier(.2,.8,.2,1),color .3s}
+.cta a:hover{background-size:100% 6px;color:var(--gold)}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.mail{font:600 clamp(22px,2.6vw,30px) Oswald,"Zen Kaku Gothic New",sans-serif;overflow-wrap:anywhere}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);border-top:1px solid var(--line);background:rgba(4,25,28,.96);padding:24px max(5vw,16px)}
+footer nav{position:static;background:none;padding:0;gap:20px}
+footer a{text-decoration:none;color:var(--mist);padding:6px 0}
+footer a:hover{color:var(--gold)}
+/* section widths: works bleeds right, about floats as an inset card, services spans the screen, contact is a narrow lit card */
+.wide{max-width:1400px}
+.full{max-width:none}
+#works .rail{margin-right:calc(-1*max(5vw,16px));padding-right:max(5vw,16px);scroll-padding-left:0}
+.float{background:transparent}
+.panel{max-width:1040px;margin-inline:auto;background:rgba(4,25,28,.84);border:1px solid var(--line);border-radius:0;padding:clamp(28px,5vw,72px)}
+.narrow{max-width:860px;background:linear-gradient(150deg,rgba(47,127,123,.55),rgba(4,25,28,.92) 60%);border-color:rgba(255,255,255,.35);border-radius:0;padding-top:clamp(56px,8vw,110px);text-align:center;justify-items:center}
+.narrow p{margin-inline:auto}
+.narrow .row{justify-content:center}
+#services .svc li{padding-inline:clamp(0px,2vw,24px)}
+#services .svc li:hover{padding-left:calc(clamp(0px,2vw,24px) + 18px)}
+#services h2{max-width:1240px}
+/* type contrast: huge section titles, big lead, quiet small body */
+#about h2,#services h2{font-size:clamp(64px,11vw,150px);font-weight:400;line-height:.9;letter-spacing:-.01em;text-transform:uppercase;margin-bottom:.35em}
+#about .about>div:last-child>p{font-size:13.5px;line-height:1.95;text-wrap:pretty;word-break:auto-phrase;color:var(--mute);margin-bottom:2em}
+#about .about>div:last-child{padding-top:clamp(0px,6vw,96px)}
+.ph{display:inline-block}
+/* About: one centred column, balanced lines so no word is left alone */
+#about .about{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:0}
+#about .about>div{width:100%;display:flex;flex-direction:column;align-items:center}
+#about .about>div:last-child{padding-top:clamp(20px,3vw,40px)}
+#about h2{margin-bottom:.3em}
+#about .big{font-size:clamp(20px,2.5vw,32px);line-height:1.5;max-width:25em;margin:0 auto .9em;text-wrap:balance}
+#about .about>div:last-child>p{max-width:38em;margin:0 auto 1.6em;text-wrap:balance}
+#about .facts{width:100%;max-width:760px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px;border-bottom:0}
+#about .facts div{flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;padding:22px 8px 0}
+#about .facts div+div{border-left:1px solid var(--line)}
+#about .facts b{font-size:clamp(36px,4.4vw,60px)}
+@media(max-width:600px){#about .facts{grid-template-columns:minmax(0,1fr)}#about .facts div+div{border-left:0}#about .facts div{padding:16px 0}}
+/* falling fade-in for every large heading: letters drop from above, triggered as each enters view */
+.wd{display:inline-block;white-space:nowrap}
+.ch{display:inline-block}
+.fall .ch{opacity:0;transform:translateY(-.9em);filter:blur(10px)}
+.fall.in .ch{animation:fall 1.3s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--d,0s) + var(--i)*32ms)}
+/* list bullet on each service: glowing silver */
+@keyframes fallS{0%{transform:translateY(-.9em);opacity:0;filter:blur(10px)}60%{opacity:1}100%{transform:none;opacity:1;filter:drop-shadow(0 0 6px rgba(225,240,245,.85)) drop-shadow(0 0 14px rgba(200,225,235,.45))}}
+.svc h3{display:flex;align-items:baseline;white-space:nowrap}
+.svc h3::before{content:"・";display:inline-block;flex:none;margin-left:-.22em;margin-right:-.08em;background:linear-gradient(135deg,#ffffff 0%,#c9d3d6 40%,#f7fbfc 55%,#9aa7ac 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 6px rgba(225,240,245,.85)) drop-shadow(0 0 14px rgba(200,225,235,.45))}
+.svc h3.fall::before{opacity:0;transform:translateY(-.9em);filter:blur(10px)}
+.svc h3.fall.in::before{animation:fallS 1.3s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0s)}
+/* glass accents: everything that was gold is now frosted glass */
+.btn.gold{background:linear-gradient(135deg,rgba(255,255,255,.3),rgba(255,255,255,.06));color:#fff;border:1px solid rgba(255,255,255,.55);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(255,255,255,.12),0 10px 30px rgba(0,0,0,.25)}
+.status i{background:radial-gradient(circle at 35% 30%,#fff,rgba(220,240,245,.55) 60%,rgba(255,255,255,.2));box-shadow:0 0 8px rgba(255,255,255,.7)}
+.status{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-color:rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.facts b,.facts b .ch{background:linear-gradient(180deg,rgba(255,255,255,.95) 0%,rgba(225,245,248,.55) 45%,rgba(190,225,230,.18) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.55)}
+.facts b{filter:drop-shadow(0 4px 18px rgba(200,240,245,.25))}
+.links a:hover,.links a:focus-visible,footer a:hover,.cta a:hover,.name span:hover{text-shadow:0 0 14px rgba(255,255,255,.65)}
+.cta a{background-image:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,.6))}
+.ticker b{color:rgba(255,255,255,.85);text-shadow:0 0 12px rgba(255,255,255,.6)}
+.arrows button{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:rgba(255,255,255,.05);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.cur{border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 12px rgba(255,255,255,.2)}
+.cur.big{background:rgba(255,255,255,.1)}
+.narrow{border-color:rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+/* nav tap: the screen glass cracks at the touch point and falls away */
+#glass{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
+#hglass{position:fixed;inset:0;width:100%;height:100%;z-index:15;pointer-events:none}
+.shake{animation:shake .38s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-3px,2px)}80%{transform:translate(2px,-1px)}}
+/* cursor */
+.cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--gold);border-radius:50%;pointer-events:none;z-index:50;transition:width .3s,height .3s,margin .3s,background .3s;opacity:0}
+.cur.on{opacity:1}
+.cur.big{width:72px;height:72px;margin:-36px 0 0 -36px;background:rgba(255,255,255,.14)}
+@media(hover:none){.cur{display:none}}
+@media(max-width:860px){.hero .wrap,.about{grid-template-columns:minmax(0,1fr)}.hero .side{grid-column:1;grid-row:2}.hero .ttl{grid-row:1}.hero{min-height:auto;padding-top:min(62vh,520px)}.svc li{grid-template-columns:minmax(0,1fr)}.svc li{gap:8px}#about .about>div:last-child{padding-top:0}.clock{display:none}}
+@media(max-width:600px){.links a{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

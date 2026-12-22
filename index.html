@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seika — Nocturne Portfolio</title>
+<meta name="claude:search" content="UI・モーションデザイナーのポートフォリオサイト。トップ画面には右上を中心に開いた瞬間に破片が集まって光る細いひび割れガラスになり、最初のスクロールでパリンと割れ、破片と光の粒が飛び散って消える。ナビをタップすると画面のガラスが割れて破片が落ちる。直線的なコンデンス書体と角ゴシックで組み、名前の文字は上から落ちながらフェードインする。青緑の筆致が渦巻き金の光が舞う夜空をWebGLシェーダーで描き、カーソルやタッチで渦がかき混ぜられる。横スクロールの作品ギャラリー、サービス一覧、問い合わせを備えた一枚のウェブサイト。星月夜のような絵画的な世界観。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="vig"></div>
+<div class="cur" id="cur"></div>
+
+<nav aria-label="メイン">
+  <a class="logo" href="#top"><span>Seika</span></a>
+  <div class="links"><a href="#works" data-s>Works</a><a href="#about" data-s>About</a><a href="#services" data-s>Services</a><a href="#contact" data-s>Contact</a></div>
+  <span class="clock" id="clock">Tokyo --:--</span>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="ttl">
+      <h1 class="disp name" aria-label="Seika"><span style="animation-delay:.3s">S</span><span style="animation-delay:0.44s">e</span><span style="animation-delay:0.58s">i</span><span style="animation-delay:0.72s">k</span><span style="animation-delay:0.86s">a</span></h1>
+      <p class="role">UI / モーション / WebGL デザイナー</p>
+    </div>
+    <div class="side">
+      <div class="status"><i></i>2027年春からの案件を受付中</div>
+      <p>音楽・ファッション・カルチャーのブランドのために、触れた瞬間に世界観が伝わるウェブ体験を設計し、動きまで自分で実装します。</p>
+      <div class="btns"><a class="btn gold" href="#works">作品を見る →</a><a class="btn" href="#contact">相談する</a></div>
+      <div class="hint">◎ 画面をなぞると、夜空の渦がかき混ぜられます</div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+<main>
+<section class="band solid" id="works">
+  <div class="wrap wide">
+    <div class="head"><h2>Selected works</h2><div class="arrows"><button id="prev" aria-label="前の作品">←</button><button id="next" aria-label="次の作品">→</button></div></div>
+    <div class="rail" id="rail" tabindex="0" aria-label="作品一覧"></div>
+    <p class="note">掲載作品・クライアント名はレイアウト用のサンプルです。</p>
+  </div>
+</section>
+
+<section class="band float" id="about">
+  <div class="panel about">
+    <div>
+      <h2>About</h2>
+      <p class="big"><span class="ph">静止画では伝わらない</span><span class="ph">「温度」を、</span><span class="ph">動きで設計しています。</span></p>
+      <p class="big"><span class="ph">ブランドの言葉を</span><span class="ph">色・質感・速度に翻訳し、</span><span class="ph">スクロールひとつにも</span><span class="ph">意味を持たせるのが得意です。</span></p>
+    </div>
+    <div>
+      <p><span class="ph">デザインからフロント実装まで</span><span class="ph">一人で担当できるので、</span><span class="ph">コンセプトの熱量が</span><span class="ph">最後まで薄まりません。</span><span class="ph">Figmaで終わらせず、</span><span class="ph">シェーダー、</span><span class="ph">物理ベースのアニメーション、</span><span class="ph">可変フォントまで</span><span class="ph">本番のブラウザで動く形で納品します。</span></p>
+      <p><span class="ph">アーティストのリリースサイト、</span><span class="ph">ブランドのティザー、</span><span class="ph">ライブ演出用のビジュアルなど、</span><span class="ph">「見た人が思わず誰かに送りたくなる」</span><span class="ph">画面をつくります。</span></p>
+      <div class="facts">
+        <div><b>WebGL</b><span>GLSLシェーダー演出</span></div>
+        <div><b>60fps</b><span>モバイルでも滑らかに</span></div>
+        <div><b>A11y</b><span>動きを減らす設定に対応</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band solid" id="services">
+  <div class="wrap full">
+    <h2>Services</h2>
+    <ul class="svc">
+      <li><h3>Webサイト</h3><p>ブランドサイト、アーティストサイト、ティザー、LP。設計から実装・公開まで。</p><span>4〜8週</span></li>
+      <li><h3>モーションUI</h3><p>スクロール、ホバー、画面遷移の動きを設計し、仕様ではなく動くコードで渡します。</p><span>2〜4週</span></li>
+      <li><h3>WebGL演出</h3><p>シェーダーによる背景、インタラクティブなキービジュアル、ライブ・配信用ビジュアル。</p><span>2〜6週</span></li>
+      <li><h3>アートディレクション</h3><p>世界観づくり、配色・書体・動きのルールをまとめたガイドの作成。</p><span>1〜3週</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band float" id="contact">
+  <div class="panel narrow contact">
+    <p style="color:var(--mist);margin:0">新しい世界観を、一緒に。</p>
+    <h2 class="disp cta"><a href="mailto:hello@seika.example">Let's talk.</a></h2>
+    <div class="row"><span class="mail" id="mail">hello@seika.example</span><button class="btn" id="copy">アドレスをコピー</button></div>
+    <p style="color:var(--mute);font-size:14px">ご予算・時期・参考イメージを添えていただけるとスムーズです。2営業日以内にお返事します。</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>© 2026 Seika</span>
+  <nav aria-label="SNS"><a href="https://www.instagram.com/">Instagram</a><a href="https://x.com/">X</a><a href="https://dribbble.com/">Dribbble</a><a href="https://github.com/">GitHub</a></nav>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
